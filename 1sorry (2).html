@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry My Baacha</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:"Segoe UI",sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:#fff;
+    z-index:2;
+}
+
+h1{
+    font-size:3rem;
+    animation:heartbeat 1.5s infinite;
+}
+
+button{
+    padding:14px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:#fff;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{transform:scale(1.1)}
+
+.letter{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    width:90%;
+    max-width:580px;
+    background:#fff;
+    color:#333;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+    transition:.5s;
+    z-index:10;
+}
+
+.letter.open{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.stickers{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:10px 0;
+}
+
+.sticker{
+    width:130px;
+    border-radius:16px;
+    background:#fff;
+}
+
+.sorrySticker{
+    background:#ffe6eb;
+    color:#ff4d6d;
+    padding:8px 16px;
+    border-radius:20px;
+    font-weight:bold;
+    animation:bounce 2s infinite;
+}
+
+.emojiSticker{
+    font-size:32px;
+    animation:heartbeat 1.5s infinite;
+}
+
+.buttons{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    position:relative;
+    height:60px;
+}
+
+#noBtn{
+    background:#999;
+    position:absolute;
+}
+
+.message,.extraSorry{
+    display:none;
+    margin-top:18px;
+    font-size:20px;
+    color:#ff4d6d;
+    animation:pop 1s ease;
+}
+
+.extraSorry{
+    font-weight:bold;
+}
+
+.float{
+    position:absolute;
+    animation:floatUp 7s linear infinite;
+    opacity:.9;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    from{transform:translateY(100vh);opacity:1}
+    to{transform:translateY(-10vh);opacity:0}
+}
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+}
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+}
+@keyframes pop{
+    0%{transform:scale(0);opacity:0}
+    100%{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎻 Soft Romantic Violin Music -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b9b7c8f89.mp3?filename=emotional-violin-ambient-110624.mp3">
+</audio>
+
+<div class="container">
+    <h1>I'm Sorry My Baacha 💔</h1>
+    <p>Please gussa mat raho 🥺</p>
+    <button onclick="openLetter()">Open It 💌</button>
+</div>
+
+<div class="letter" id="letter">
+    <h2>My Baacha ❤️</h2>
+
+    <!-- 😔 Sorry Emoji Stickers -->
+    <div class="stickers">
+        <div class="emojiSticker">🥺</div>
+        <div class="emojiSticker">💔</div>
+        <div class="emojiSticker">😔</div>
+    </div>
+
+    <!-- 🤍 Hug Animations -->
+    <div class="stickers">
+        <video class="sticker" autoplay loop muted playsinline>
+            <source src="hug1.mp4" type="video/mp4">
+        </video>
+        <video class="sticker" autoplay loop muted playsinline>
+            <source src="hug2.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="stickers">
+        <video class="sticker" autoplay loop muted playsinline>
+            <source src="hug3.mp4" type="video/mp4">
+        </video>
+        <video class="sticker" autoplay loop muted playsinline>
+            <source src="hug4.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- 💌 Sorry Text Stickers -->
+    <div class="stickers">
+        <div class="sorrySticker">SORRY 🥺</div>
+        <div class="sorrySticker">PLEASE MAAF KARDO 💔</div>
+        <div class="sorrySticker">I REALLY LOVE YOU ❤️</div>
+    </div>
+
+    <p>
+        Main dil se sorry hoon baacha…<br>
+        Please smile kar lo 🥹❤️
+    </p>
+
+    <h3>Forgive me? 🥹</h3>
+
+    <div class="buttons">
+        <button onclick="forgiven()">YES 💖</button>
+        <button id="noBtn">NO 😠</button>
+    </div>
+
+    <div class="message" id="msg">
+        You are the best my jaaan 💖<br>
+        mwaaah 😘<br>
+        chalo ab hasdoooo 😄
+    </div>
+
+    <div class="extraSorry" id="extra">
+        I'm really sorry 🥺❤️
+    </div>
+</div>
+
+<script>
+function openLetter(){
+    document.getElementById("letter").classList.add("open");
+}
+
+function forgiven(){
+    document.getElementById("msg").style.display="block";
+    document.getElementById("extra").style.display="block";
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    const x=Math.random()*200-100;
+    const y=Math.random()*120-60;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+// ❤️🌹🥺 Floating stickers
+setInterval(()=>{
+    const items=["❤️","🌹","🥺","SORRY"];
+    const item=document.createElement("div");
+    item.className="float";
+    item.innerText=items[Math.floor(Math.random()*items.length)];
+    item.style.left=Math.random()*100+"vw";
+    item.style.fontSize=(Math.random()*22+16)+"px";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),7000);
+},350);
+</script>
+
+</body>
+</html>
